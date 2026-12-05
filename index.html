@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Network Monitoring System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="bi bi-activity"></i>
+            <span>NetMonitor</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="devices">
+                <i class="bi bi-pc-display"></i> Devices
+            </a>
+
+            <a href="#" class="nav-link" data-page="traffic">
+                <i class="bi bi-graph-up"></i> Traffic
+            </a>
+
+            <a href="#" class="nav-link" data-page="alerts">
+                <i class="bi bi-bell"></i> Alerts
+                <span class="alert-count" id="alertBadge">2</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="bi bi-shield-check"></i>
+            <div>
+                <strong>System Protected</strong>
+                <small>Network status active</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+                <h5 id="pageTitle">Dashboard</h5>
+                <small>Network Monitoring System</small>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-indicator"></span>
+                <span class="online-text">System Online</span>
+
+                <button class="icon-button" id="notificationButton">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="profile">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section active" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Network Overview</h3>
+                        <p>Monitor your network performance in real time.</p>
+                    </div>
+
+                    <span class="date-label" id="currentDate"></span>
+                </div>
+
+                <!-- STAT CARDS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-pc-display"></i>
+                            </div>
+                            <p>Total Devices</p>
+                            <h2 id="totalDevices">24</h2>
+                            <small>Network devices</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="bi bi-wifi"></i>
+                            </div>
+                            <p>Online Devices</p>
+                            <h2 id="onlineDevices">21</h2>
+                            <small>Currently connected</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-arrow-down-up"></i>
+                            </div>
+                            <p>Network Traffic</p>
+                            <h2 id="trafficValue">78.5</h2>
+                            <small>Mbps total throughput</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </div>
+                            <p>Active Alerts</p>
+                            <h2 id="totalAlerts">2</h2>
+                            <small>Require attention</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- CHART AND STATUS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-lg-8">
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <div>
+                                    <h5>Network Traffic</h5>
+                                    <p>Upload and download activity</p>
+                                </div>
+
+                                <span class="live-badge">● LIVE DEMO</span>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="trafficChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <div>
+                                    <h5>Network Health</h5>
+                                    <p>Overall system condition</p>
+                                </div>
+                            </div>
+
+                            <div class="health-circle">
+                                <div class="health-inner">
+                                    <h2>92%</h2>
+                                    <span>Healthy</span>
+                                </div>
+                            </div>
+
+                            <div class="health-item">
+                                <span>CPU Usage</span>
+                                <strong id="cpuValue">35%</strong>
+                            </div>
+
+                            <div class="progress mb-3">
+                                <div class="progress-bar bg-primary" id="cpuBar" style="width:35%"></div>
+                            </div>
+
+                            <div class="health-item">
+                                <span>Memory Usage</span>
+                                <strong id="memoryValue">62%</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar bg-success" id="memoryBar" style="width:62%"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- DEVICE TABLE -->
+                <div class="content-card mb-4">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>Connected Devices</h5>
+                            <p>Recently monitored devices</p>
+                        </div>
+
+                        <button class="btn btn-primary btn-sm" data-go="devices">
+                            View All
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Device Name</th>
+                                    <th>IP Address</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashboardDeviceTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVICES PAGE -->
+            <section class="page-section" id="devices">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Device Monitoring</h3>
+                        <p>View and monitor connected network devices.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addDeviceButton">
+                        <i class="bi bi-plus-lg"></i> Add Device
+                    </button>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <h5>All Network Devices</h5>
+
+                        <input type="text" id="deviceSearch"
+                        class="form-control search-box"
+                        placeholder="Search device...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Device Name</th>
+                                    <th>IP Address</th>
+                                    <th>Device Type</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="deviceTable"></tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRAFFIC PAGE -->
+            <section class="page-section" id="traffic">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Network Traffic Analysis</h3>
+                        <p>Analyze upload and download performance.</p>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <p>Download Speed</p>
+                            <h2 id="downloadSpeed">52.4 Mbps</h2>
+                            <small>Incoming traffic</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <p>Upload Speed</p>
+                            <h2 id="uploadSpeed">26.1 Mbps</h2>
+                            <small>Outgoing traffic</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <p>Network Latency</p>
+                            <h2 id="latency">24 ms</h2>
+                            <small>Demo latency measurement</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>Traffic Performance</h5>
+                            <p>Network upload and download graph</p>
+                        </div>
+                    </div>
+
+                    <div class="large-chart">
+                        <canvas id="trafficDetailChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERTS PAGE -->
+            <section class="page-section" id="alerts">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Network Alerts</h3>
+                        <p>Monitor warnings and network issues.</p>
+                    </div>
+
+                    <button class="btn btn-outline-primary" id="clearAlerts">
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <h5>Alert Notifications</h5>
+                        <span id="alertTotalLabel">2 Alerts</span>
+                    </div>
+
+                    <div id="alertList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS PAGE -->
+            <section class="page-section" id="settings">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Settings</h3>
+                        <p>Manage your monitoring preferences.</p>
+                    </div>
+                </div>
+
+                <div class="content-card settings-card">
+
+                    <h5>General Settings</h5>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Live Demo Monitoring</strong>
+                            <p>Automatically update demonstration data.</p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox"
+                            id="liveToggle" checked>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Desktop Notifications</strong>
+                            <p>Show browser notifications when supported.</p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox"
+                            id="notificationToggle" checked>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Dark Mode</strong>
+                            <p>Change the dashboard appearance.</p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox"
+                            id="darkToggle">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary mt-4" id="saveSettings">
+                        Save Settings
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer>
+                Network Monitoring System © 2026 | Project Demo
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ADD DEVICE MODAL -->
+<div class="modal fade" id="deviceModal" tabindex="-1">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Device</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="deviceForm">
+
+                    <label class="form-label">Device Name</label>
+                    <input type="text" class="form-control mb-3"
+                    id="newDeviceName" required>
+
+                    <label class="form-label">IP Address</label>
+                    <input type="text" class="form-control mb-3"
+                    id="newDeviceIP" placeholder="192.168.1.10"
+                    pattern="^(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})\.){3}(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})$"
+                    required>
+
+                    <label class="form-label">Device Type</label>
+                    <select class="form-select mb-3" id="newDeviceType">
+                        <option>Computer</option>
+                        <option>Router</option>
+                        <option>Server</option>
+                        <option>Mobile</option>
+                        <option>Printer</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Add Device
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

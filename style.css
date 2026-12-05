@@ -1,0 +1,664 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202b3c;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    background: #111d35;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    padding-left: 10px;
+}
+
+.logo i {
+    color: #4c91ff;
+    margin-right: 8px;
+}
+
+.menu-heading {
+    font-size: 11px;
+    color: #8491aa;
+    margin: 0 10px 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    color: #aebbd1;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #263c62;
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    border-left: 3px solid #4c91ff;
+}
+
+.nav-link i {
+    font-size: 18px;
+}
+
+.alert-count {
+    margin-left: auto;
+    background: #ed5252;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #1c2c49;
+    border-radius: 10px;
+}
+
+.sidebar-bottom i {
+    color: #45d39b;
+    font-size: 24px;
+}
+
+.sidebar-bottom strong,
+.sidebar-bottom small {
+    display: block;
+}
+
+.sidebar-bottom strong {
+    font-size: 12px;
+}
+
+.sidebar-bottom small {
+    color: #9ba9bd;
+    font-size: 10px;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    min-height: 78px;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.topbar h5 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.topbar small {
+    color: #8994a6;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.status-indicator {
+    height: 9px;
+    width: 9px;
+    background: #20c997;
+    border-radius: 50%;
+}
+
+.online-text {
+    font-size: 13px;
+    color: #20a477;
+}
+
+.icon-button,
+.menu-toggle {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.profile i {
+    font-size: 26px;
+    color: #497ee4;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.page-content {
+    padding: 30px;
+}
+
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-heading h3 {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.page-heading p {
+    color: #8994a6;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.date-label {
+    color: #758198;
+    font-size: 13px;
+}
+
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.stat-card,
+.content-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9edf4;
+    height: 100%;
+}
+
+.stat-card {
+    position: relative;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.stat-card p {
+    color: #7e8a9e;
+    font-size: 13px;
+    margin: 12px 0 8px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-card small {
+    color: #9aa4b4;
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.blue {
+    color: #4285ee;
+    background: #eaf1ff;
+}
+
+.green {
+    color: #1cb987;
+    background: #e6f8f1;
+}
+
+.orange {
+    color: #f0a13b;
+    background: #fff3e2;
+}
+
+.red {
+    color: #e75b5b;
+    background: #ffeaea;
+}
+
+
+/* =========================
+   CONTENT CARDS
+========================= */
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.card-heading h5 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.card-heading p {
+    color: #98a2b1;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.live-badge {
+    font-size: 10px;
+    color: #16a67a;
+    background: #e5f8f0;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.chart-container {
+    height: 280px;
+    position: relative;
+}
+
+.large-chart {
+    height: 390px;
+    position: relative;
+}
+
+
+/* =========================
+   HEALTH SECTION
+========================= */
+
+.health-circle {
+    width: 160px;
+    height: 160px;
+    margin: 15px auto 25px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #20c997 0% 92%,
+        #edf0f5 92% 100%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.health-inner {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.health-inner h2 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.health-inner span {
+    color: #20a477;
+    font-size: 12px;
+}
+
+.health-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    height: 7px;
+    background: #edf0f5;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table thead th {
+    color: #8591a4;
+    font-weight: 500;
+    font-size: 12px;
+    background: #f8f9fc;
+    padding: 14px;
+}
+
+.table tbody td {
+    padding: 15px 14px;
+}
+
+.device-name {
+    font-weight: bold;
+}
+
+.device-icon {
+    color: #497ee4;
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.status.online {
+    color: #139c70;
+    background: #e5f8ef;
+}
+
+.status.offline {
+    color: #df5050;
+    background: #ffeaea;
+}
+
+.search-box {
+    width: 210px;
+    font-size: 13px;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: #e45555;
+    cursor: pointer;
+}
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+
+/* =========================
+   ALERTS
+========================= */
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.alert-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.alert-icon.warning {
+    background: #fff3df;
+    color: #e9a13a;
+}
+
+.alert-icon.danger {
+    background: #ffeaea;
+    color: #e65a5a;
+}
+
+.alert-item strong {
+    font-size: 13px;
+}
+
+.alert-item p {
+    color: #8c97a8;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.alert-item small {
+    color: #a3acb9;
+    font-size: 10px;
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings-card {
+    max-width: 850px;
+}
+
+.setting-row {
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting-row strong {
+    font-size: 14px;
+}
+
+.setting-row p {
+    font-size: 12px;
+    color: #929cad;
+    margin: 5px 0 0;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    color: #a0a8b5;
+    padding: 25px 0 10px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode {
+    background: #101827;
+    color: #e7edf8;
+}
+
+.dark-mode .topbar,
+.dark-mode .content-card,
+.dark-mode .stat-card,
+.dark-mode .health-inner {
+    background: #1c293d;
+    color: #e7edf8;
+    border-color: #34445c;
+}
+
+.dark-mode .table {
+    color: #e7edf8;
+}
+
+.dark-mode .table thead th {
+    background: #26354b;
+    color: #b9c6d9;
+}
+
+.dark-mode .setting-row {
+    border-color: #34445c;
+}
+
+.dark-mode .setting-row p,
+.dark-mode .stat-card p,
+.dark-mode .card-heading p {
+    color: #a8b6ca;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-right: 12px;
+    }
+
+    .topbar {
+        justify-content: flex-start;
+    }
+
+    .topbar-right {
+        margin-left: auto;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .page-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .online-text,
+    .profile span {
+        display: none;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 140px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+}
